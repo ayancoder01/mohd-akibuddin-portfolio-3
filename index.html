@@ -1,0 +1,1009 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Portfolio — Mohd Akibuddin</title>
+    <meta name="description"
+        content="Portfolio for Mohd Akibuddin, a Ruby on Rails developer with 3 years of experience." />
+    <style>
+        :root {
+            --bg: #0f1724;
+            --card: #0b1220;
+            --muted: #9aa4b2;
+            --accent: #6ee7b7;
+            --glass: rgba(255, 255, 255, 0.03);
+            --radius: 14px;
+            --fw-regular: 400;
+            --fw-bold: 700;
+            --max-width: 1100px;
+            --container-pad: 24px;
+            color-scheme: dark;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, 'Helvetica Neue', Arial;
+            color: #e6eef6;
+            background: linear-gradient(180deg, #071021 0%, #081224 50%, #071622 100%);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+            transition: color .3s ease, transform .3s ease;
+        }
+
+        a:hover {
+            color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .wrap {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 48px var(--container-pad);
+        }
+
+        /* NAV */
+        header {
+            position: sticky;
+            top: 12px;
+            z-index: 50;
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+            padding: 12px 18px;
+            border-radius: 16px;
+            backdrop-filter: blur(6px);
+            box-shadow: 0 6px 20px rgba(2, 6, 23, 0.6);
+        }
+
+        .brand {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .logo {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--accent), #7dd3fc);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #021018;
+            font-weight: 700;
+            transition: transform .3s ease;
+        }
+
+        .logo:hover {
+            transform: rotate(8deg) scale(1.05);
+        }
+
+        nav ul {
+            display: flex;
+            gap: 18px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav a {
+            font-weight: 600;
+            color: var(--muted);
+            font-size: 14px;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -4px;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width .3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Mobile sidebar menu */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            z-index: 1000;
+        }
+
+        .hamburger div {
+            width: 24px;
+            height: 3px;
+            background: var(--accent);
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        /* Hamburger animation */
+        .hamburger.active div:nth-child(1) {
+            transform: rotate(45deg) translate(6px, 5px);
+        }
+
+        .hamburger.active div:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active div:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -8px);
+        }
+
+        .cta {
+            background: linear-gradient(90deg, var(--accent), #60a5fa);
+            padding: 8px 12px;
+            border-radius: 10px;
+            color: #021018;
+            font-weight: 700;
+            transition: transform .3s ease, box-shadow .3s ease;
+        }
+
+        .cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, .3);
+        }
+
+        /* HERO */
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 420px;
+            gap: 28px;
+            align-items: center;
+            padding: 48px 0;
+        }
+
+        .hero-left h1 {
+            font-size: 40px;
+            line-height: 1.02;
+            margin: 0 0 12px;
+        }
+
+        .hero-left p {
+            color: var(--muted);
+            margin: 0 0 20px;
+        }
+
+        .cta-row {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 16px;
+            border-radius: 12px;
+            display: inline-block;
+            font-weight: 700;
+            transition: transform .3s ease, box-shadow .3s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 14px rgba(0, 0, 0, .25);
+        }
+
+        .primary {
+            background: linear-gradient(90deg, var(--accent), #60a5fa);
+            color: #021018;
+        }
+
+        .secondary {
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            color: var(--muted);
+            background: transparent;
+        }
+
+        .hero-right {
+            justify-self: end;
+        }
+
+        .mock {
+            width: 100%;
+            max-width: 420px;
+            height: 300px;
+            border-radius: 16px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform .4s ease;
+        }
+
+        .mock:hover {
+            transform: scale(1.02);
+        }
+
+        /* SECTIONS */
+        section {
+            margin: 60px 0;
+            padding: 28px;
+            border-radius: 16px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.01), rgba(255, 255, 255, 0.00));
+            box-shadow: 0 8px 30px rgba(2, 6, 23, 0.5);
+        }
+
+        h2 {
+            margin: 0 0 18px;
+        }
+
+        .grid {
+            display: grid;
+            gap: 18px;
+        }
+
+        /* About & Skills */
+        .about {
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 18px;
+            align-items: start;
+        }
+
+        .timeline {
+            border-left: 2px dashed rgba(255, 255, 255, 0.03);
+            padding-left: 18px;
+        }
+
+        .t-item {
+            margin-bottom: 18px;
+            transition: transform .3s ease;
+        }
+
+        .t-item:hover {
+            transform: translateX(5px);
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill {
+            background: var(--glass);
+            padding: 8px 12px;
+            border-radius: 12px;
+            color: var(--muted);
+            font-weight: 600;
+            transition: background .3s ease, transform .3s ease;
+        }
+
+        .skill:hover {
+            background: rgba(110, 231, 183, 0.08);
+            transform: scale(1.05);
+        }
+
+        /* Projects */
+        .projects-grid {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .project {
+            border-radius: 12px;
+            overflow: hidden;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+            cursor: pointer;
+            position: relative;
+            transition: transform .3s ease, box-shadow .3s ease;
+        }
+
+        .project:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, .4);
+        }
+
+        .project img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            display: block;
+            transition: transform .4s ease;
+        }
+
+        .project:hover img {
+            transform: scale(1.05);
+        }
+
+        .project .meta {
+            padding: 12px;
+        }
+
+        /* Testimonials */
+        .testi {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .avatar {
+            width: 54px;
+            height: 54px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #60a5fa, #7dd3fc);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            transition: transform .3s ease;
+        }
+
+        .avatar:hover {
+            transform: rotate(10deg) scale(1.1);
+        }
+
+        /* Pricing */
+        .pricing {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .plan {
+            padding: 18px;
+            border-radius: 12px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+            border: 1px solid rgba(255, 255, 255, 0.02);
+            transition: transform .3s ease, box-shadow .3s ease;
+        }
+
+        .plan:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, .35);
+        }
+
+        /* Blog */
+        .blog-grid {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .blog-grid article {
+            transition: transform .3s ease, background .3s ease;
+        }
+
+        .blog-grid article:hover {
+            transform: translateY(-5px);
+            background: rgba(110, 231, 183, 0.08);
+        }
+
+        /* Contact */
+        form {
+            display: grid;
+            gap: 12px;
+        }
+
+        input,
+        textarea {
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            background: transparent;
+            color: inherit;
+            transition: border .3s ease, box-shadow .3s ease;
+        }
+
+        input:focus,
+        textarea:focus {
+            border: 1px solid var(--accent);
+            box-shadow: 0 0 0 3px rgba(110, 231, 183, 0.15);
+            outline: none;
+        }
+
+        /* Footer */
+        footer {
+            color: var(--muted);
+            padding: 18px 0;
+            text-align: center;
+        }
+
+        /* Responsive styles */
+        @media (max-width: 980px) {
+            .wrap {
+                padding: 32px 16px;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-left h1 {
+                font-size: 32px;
+            }
+
+            .hero-right {
+                justify-self: center;
+            }
+
+            .mock {
+                max-width: 100%;
+                height: 240px;
+            }
+
+            .about {
+                grid-template-columns: 1fr;
+            }
+
+            .projects-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .project img {
+                height: 140px;
+            }
+
+            .blog-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .pricing {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            #contact>div {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav {
+                flex-wrap: wrap;
+                gap: 12px;
+            }
+
+            .nav ul {
+                position: fixed;
+                top: 0;
+                left: -100%;
+                width: 80%;
+                max-width: 300px;
+                /* height: 100%; */
+                background: var(--bg);
+                flex-direction: column;
+                padding: 80px 24px;
+                gap: 24px;
+                transition: left 0.3s ease;
+                z-index: 999;
+                box-shadow: 2px 0 10px rgba(0, 0, 0, 0.5);
+            }
+
+            .nav ul.show {
+                left: 0;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .row {
+                display: none;
+            }
+
+            .hero-left h1 {
+                font-size: 28px;
+            }
+
+            .hero-left p {
+                font-size: 14px;
+            }
+
+            .mock {
+                height: 200px;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .pricing {
+                grid-template-columns: 1fr;
+            }
+
+            .blog-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .testi {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            section {
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .wrap {
+                padding: 24px 12px;
+            }
+
+            .hero-left h1 {
+                font-size: 24px;
+            }
+
+            .hero-left p {
+                font-size: 13px;
+            }
+
+            .mock {
+                height: 180px;
+            }
+
+            .project img {
+                height: 120px;
+            }
+
+            .btn {
+                padding: 10px 14px;
+                font-size: 14px;
+            }
+
+            .cta-row {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .plan {
+                padding: 14px;
+            }
+
+            input,
+            textarea {
+                padding: 10px;
+            }
+
+            .skills {
+                gap: 8px;
+            }
+
+            .skill {
+                padding: 6px 10px;
+                font-size: 13px;
+            }
+
+            .avatar {
+                width: 44px;
+                height: 44px;
+            }
+
+            footer {
+                font-size: 14px;
+            }
+        }
+
+        /* Modal responsive */
+        @media (max-width: 600px) {
+            .modal-content {
+                width: 95% !important;
+            }
+
+            .modal-content img {
+                height: 200px !important;
+            }
+        }
+
+        /* small helpers */
+        .muted {
+            color: var(--muted);
+        }
+
+        .row {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrap">
+        <header>
+            <div class="nav">
+                <div class="brand">
+                    <div class="logo">MA</div>
+                    <div>
+                        <div style="font-weight:700">Mohd Akibuddin</div>
+                        <div class="muted" style="font-size:12px">Ruby on Rails Developer</div>
+                    </div>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#projects">Projects</a></li>
+                        <li><a href="#pricing">Pricing</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                    <div class="hamburger" id="hamburger">
+                        <div></div>
+                        <div></div>
+                        <div></div>
+                    </div>
+                </nav>
+                <div class="row">
+                    <a class="btn secondary" href="#projects">View Work</a>
+                    <a class="btn cta" href="#contact">Hire Me</a>
+                </div>
+            </div>
+        </header>
+
+        <!-- HERO -->
+        <section id="home" class="hero" aria-label="hero">
+            <div class="hero-left">
+                <h1>Building scalable web applications that deliver measurable business impact.</h1>
+                <p class="muted">I’m a backend developer with 3 years of experience in Ruby on Rails, MySQL, and APIs
+                    like Twilio and Stripe. Skilled in developing secure, efficient backend systems for event management
+                    and e-commerce platforms.</p>
+                <div class="cta-row">
+                    <a class="btn primary" href="#projects">See my work</a>
+                    <a class="btn secondary" href="#about">About me</a>
+                </div>
+                <div style="margin-top:18px;color:var(--muted);font-size:14px">Featured: <strong
+                        style="color:var(--accent)">JoinTalent e-Learn</strong> • <span class="muted">Ruby on Rails,
+                        ActiveAdmin, MySQL</span></div>
+            </div>
+            <div class="hero-right">
+                <div class="mock">
+                    <div style="text-align:center">
+                        <div style="font-weight:700;margin-bottom:8px">Project Preview</div>
+                        <div class="muted">Backend system mockup — click the projects below to open previews</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section id="about">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+                <h2>About & Experience</h2>
+                <div class="muted">3+ years • Remote friendly • Available for hire</div>
+            </div>
+            <div class="about">
+                <div>
+                    <p class="muted">Backend Developer with 3 years of experience building scalable web applications
+                        using Ruby on Rails, MySQL, and APIs like Twilio and Stripe. Skilled in developing secure,
+                        efficient backend systems for event management and e-commerce platforms. Passionate about
+                        optimising user experiences and delivering measurable business impact.</p>
+
+                    <div style="margin-top:18px" class="timeline">
+                        <div class="t-item"><strong>Apr 2024 – Jun 2025 — Software Developer</strong>
+                            <div class="muted">Racosoft., Noida</div>
+                        </div>
+                        <div class="t-item"><strong>Jul 2022 – Apr 2024 — Software Developer</strong>
+                            <div class="muted">SVAM International Inc., Noida</div>
+                        </div>
+                        <div class="t-item"><strong>Aug 2017 - May 2021 — Bachelor of Science</strong>
+                            <div class="muted">Mahatma Jyotiba Phule Rohilkhand University, Bareilly</div>
+                        </div>
+                    </div>
+                </div>
+                <aside
+                    style="padding:18px;background:linear-gradient(180deg,rgba(255,255,255,0.01),transparent);border-radius:12px">
+                    <h3 style="margin-top:0">Skills</h3>
+                    <div class="skills">
+                        <div class="skill">Ruby on Rails</div>
+                        <div class="skill">MySQL / PostgreSQL</div>
+                        <div class="skill">RESTful APIs</div>
+                        <div class="skill">RSpec / Jest</div>
+                        <div class="skill">Twilio / Stripe</div>
+                        <div class="skill">Git / Sidekiq</div>
+                        <div class="skill">ActiveAdmin</div>
+                        <div class="skill">Node.js / Express.js</div>
+                        <div class="skill">MongoDB / Redis</div>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- PROJECTS -->
+        <section id="projects">
+            <h2>Selected Projects</h2>
+            <div class="projects-grid grid" style="margin-top:12px">
+                <article class="project" tabindex="0" data-title="JoinTalent e-Learn"
+                    data-desc="Educational Platform with MySQL schema for courses, RESTful APIs for enrolment, assessments, and automated certificates.">
+                    <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=1200&q=60"
+                        alt="project 1" />
+                    <div class="meta">
+                        <div style="font-weight:700">JoinTalent e-Learn</div>
+                        <div class="muted" style="font-size:13px">Ruby on Rails • MySQL • ActiveAdmin</div>
+                    </div>
+                </article>
+
+                <article class="project" tabindex="0" data-title="In It Together"
+                    data-desc="Event Management Platform with RESTful APIs for scheduling, real-time updates via ActionCable, and Stripe integration.">
+                    <img src="https://images.unsplash.com/photo-1556157382-97eda2d62296?w=1200&q=60" alt="project 2" />
+                    <div class="meta">
+                        <div style="font-weight:700">In It Together</div>
+                        <div class="muted" style="font-size:13px">Ruby on Rails • MySQL • REST API</div>
+                    </div>
+                </article>
+
+                <article class="project" tabindex="0" data-title="Allya"
+                    data-desc="Construction Vehicle Rental Platform with real-time chat via ActionCable, Twilio notifications, and optimized queries.">
+                    <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1200&q=60"
+                        alt="project 3" />
+                    <div class="meta">
+                        <div style="font-weight:700">Allya</div>
+                        <div class="muted" style="font-size:13px">Ruby on Rails • MySQL • Twilio</div>
+                    </div>
+                </article>
+
+                <article class="project" tabindex="0" data-title="Avinash Motorcycle"
+                    data-desc="E-Commerce Platform with MySQL schema for products, WhatsApp API integration, and GeoCoder-based store locator.">
+                    <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1200&q=60"
+                        alt="project 4" />
+                    <div class="meta">
+                        <div style="font-weight:700">Avinash Motorcycle</div>
+                        <div class="muted" style="font-size:13px">Ruby on Rails • MySQL • WhatsApp API</div>
+                    </div>
+                </article>
+
+                <article class="project" tabindex="0" data-title="In It Together (Extended)"
+                    data-desc="Extension of event management with additional features like performer scheduling and notification logic.">
+                    <img src="https://images.unsplash.com/photo-1518779578993-ec3579fee39f?w=1200&q=60"
+                        alt="project 5" />
+                    <div class="meta">
+                        <div style="font-weight:700">In It Together (Extended)</div>
+                        <div class="muted" style="font-size:13px">Ruby on Rails • MySQL</div>
+                    </div>
+                </article>
+
+                <article class="project" tabindex="0" data-title="Allya (Extended)"
+                    data-desc="Extension of rental platform with legacy code refactoring and frontend JSON integration.">
+                    <img src="https://images.unsplash.com/photo-1504805572947-34fad45aed93?w=1200&q=60"
+                        alt="project 6" />
+                    <div class="meta">
+                        <div style="font-weight:700">Allya (Extended)</div>
+                        <div class="muted" style="font-size:13px">Ruby on Rails • ActiveAdmin</div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- TESTIMONIALS -->
+        <section>
+            <h2>What clients say</h2>
+            <div style="display:flex;gap:18px;align-items:center;margin-top:12px">
+                <div style="flex:1">
+                    <div class="testi">
+                        <div class="avatar">JR</div>
+                        <div>
+                            <div style="font-weight:700">Jordan Russell</div>
+                            <div class="muted" style="font-size:13px">CEO, BrightApps</div>
+                        </div>
+                    </div>
+                    <p class="muted" style="margin-top:12px">"Mohd Akibuddin optimized our backend systems — performance
+                        increased 20% in the first month."</p>
+                </div>
+                <div style="width:1px;height:80px;background:rgba(255,255,255,0.03)"></div>
+                <div style="flex:1">
+                    <div class="testi">
+                        <div class="avatar">AM</div>
+                        <div>
+                            <div style="font-weight:700">Aisha Malik</div>
+                            <div class="muted" style="font-size:13px">Product Manager, Nova</div>
+                        </div>
+                    </div>
+                    <p class="muted" style="margin-top:12px">"Delivered robust APIs on time with excellent debugging
+                        skills. Great collaborator."</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PRICING -->
+        <section id="pricing">
+            <h2>Pricing</h2>
+            <div class="grid pricing" style="margin-top:12px">
+                <div class="plan">
+                    <h3 style="margin-top:0">Starter</h3>
+                    <div class="muted">For small projects</div>
+                    <div style="margin:12px 0;font-weight:700;font-size:20px">$800</div>
+                    <ul class="muted">
+                        <li>Basic API development</li>
+                        <li>Database setup</li>
+                        <li>Testing & deployment</li>
+                    </ul>
+                    <div style="margin-top:12px"><a class="btn secondary" href="#contact">Choose</a></div>
+                </div>
+                <div class="plan"
+                    style="border:2px solid rgba(110,231,183,0.14);background:linear-gradient(180deg, rgba(110,231,183,0.02), rgba(255,255,255,0.00));">
+                    <h3 style="margin-top:0">Pro</h3>
+                    <div class="muted">Most popular</div>
+                    <div style="margin:12px 0;font-weight:700;font-size:20px">$1800</div>
+                    <ul class="muted">
+                        <li>Full backend system</li>
+                        <li>API integrations</li>
+                        <li>1 month support</li>
+                    </ul>
+                    <div style="margin-top:12px"><a class="btn cta" href="#contact">Choose</a></div>
+                </div>
+                <div class="plan">
+                    <h3 style="margin-top:0">Enterprise</h3>
+                    <div class="muted">Scale & integrations</div>
+                    <div style="margin:12px 0;font-weight:700;font-size:20px">Custom</div>
+                    <ul class="muted">
+                        <li>Microservices architecture</li>
+                        <li>Team collaboration</li>
+                        <li>Priority support</li>
+                    </ul>
+                    <div style="margin-top:12px"><a class="btn secondary" href="#contact">Contact</a></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BLOG -->
+        <section>
+            <h2>Latest Articles</h2>
+            <div class="grid blog-grid" style="margin-top:12px">
+                <article style="padding:12px;border-radius:12px;background:var(--glass)">
+                    <h4 style="margin:0 0 6px">Optimizing MySQL queries in Rails</h4>
+                    <div class="muted">April 3, 2025 • 6 min read</div>
+                </article>
+                <article style="padding:12px;border-radius:12px;background:var(--glass)">
+                    <h4 style="margin:0 0 6px">Best practices for RESTful APIs</h4>
+                    <div class="muted">March 22, 2025 • 8 min read</div>
+                </article>
+                <article style="padding:12px;border-radius:12px;background:var(--glass)">
+                    <h4 style="margin:0 0 6px">Integrating Sidekiq for background jobs</h4>
+                    <div class="muted">Feb 14, 2025 • 5 min read</div>
+                </article>
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section id="contact">
+            <h2>Contact</h2>
+            <div style="margin-top:12px">
+                <form onsubmit="return false">
+                    <input placeholder="Your name" required />
+                    <input placeholder="Your email" type="email" required />
+                    <textarea rows="6" placeholder="Tell me about your project"></textarea>
+                    <div style="display:flex;gap:12px"><button class="btn cta">Send message</button><button
+                            class="btn secondary">Schedule call</button></div>
+                </form>
+                <aside
+                    style="padding:18px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,0.01),transparent);margin-top:18px;">
+                    <h3 style="margin-top:0">Let’s talk</h3>
+                    <div class="muted">Email: akeebudeen786@gmail.com<br>Phone: +91 9012626767<br>LinkedIn:
+                        linkedin.com/in/mohd-akibuddin-43624824b<br>Based in: Noida, India (remote)</div>
+                    <div style="margin-top:18px"><strong>Availability:</strong>
+                        <div class="muted">Available now — Contact for details</div>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <footer>
+            © 2025 Mohd Akibuddin • Built with care
+        </footer>
+    </div>
+
+    <script>
+        // Smooth scroll for internal links
+        document.querySelectorAll('a[href^="#"]').forEach(a => {
+            a.addEventListener('click', e => {
+                const href = a.getAttribute('href');
+                if (!href || href === '#') return;
+                const el = document.querySelector(href);
+                if (el) {
+                    e.preventDefault();
+                    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Mobile menu toggle
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.querySelector('nav ul');
+
+        function toggleMenu() {
+            navMenu.classList.toggle('show');
+            hamburger.classList.toggle('active');
+            document.body.classList.toggle('menu-open');
+        }
+
+        hamburger.addEventListener('click', toggleMenu);
+
+        navMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('show');
+                hamburger.classList.remove('active');
+                document.body.classList.remove('menu-open');
+            });
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!navMenu.contains(e.target) && !hamburger.contains(e.target) && navMenu.classList.contains('show')) {
+                toggleMenu();
+            }
+        });
+
+        // Swipe to close
+        let touchStartX = 0;
+        navMenu.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        });
+        navMenu.addEventListener('touchend', (e) => {
+            const touchEndX = e.changedTouches[0].screenX;
+            if (touchStartX - touchEndX > 50) {
+                toggleMenu();
+            }
+        });
+
+        // Project modal preview
+        const projects = document.querySelectorAll('.project');
+        projects.forEach(p => {
+            p.addEventListener('click', () => openPreview(p));
+            p.addEventListener('keyup', (ev) => { if (ev.key === 'Enter') openPreview(p); });
+        });
+
+        function openPreview(p) {
+            const title = p.dataset.title || 'Project';
+            const desc = p.dataset.desc || '';
+            const src = p.querySelector('img')?.src;
+            const modal = document.createElement('div');
+            modal.style.position = 'fixed';
+            modal.style.inset = '0';
+            modal.style.display = 'flex';
+            modal.style.alignItems = 'center';
+            modal.style.justifyContent = 'center';
+            modal.style.background = 'rgba(2,6,23,0.6)';
+            modal.style.zIndex = '9999';
+            modal.innerHTML = `
+                <div class="modal-content" style="max-width:920px;width:90%;background:linear-gradient(180deg, #071226, #081926);padding:18px;border-radius:14px;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+                        <div>
+                            <div style="font-weight:700;font-size:18px">${escapeHtml(title)}</div>
+                            <div style="color:var(--muted);font-size:13px">${escapeHtml(desc)}</div>
+                        </div>
+                        <button id="closeModal" style="background:transparent;border:0;color:var(--muted);font-weight:700">Close</button>
+                    </div>
+                    <div style="border-radius:10px;overflow:hidden;background:#000">
+                        <img src="${src}" style="width:100%;height:380px;object-fit:cover;display:block"/>
+                    </div>
+                </div>`;
+            modal.addEventListener('click', (e) => { if (e.target === modal) modal.remove(); });
+            modal.querySelector('#closeModal').addEventListener('click', () => modal.remove());
+            document.body.appendChild(modal);
+        }
+
+        function escapeHtml(s) {
+            return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        }
+
+        // Keyboard accessibility
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                document.querySelectorAll('div[role="dialog"]').forEach(d => d.remove());
+                const m = document.querySelector('div[style*="z-index:9999"]');
+                if (m) m.remove();
+            }
+        });
+    </script>
+</body>
+
+</html>
